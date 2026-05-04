@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深海巨兽 · 战斗界面</title>
+  <style>
+    :root {
+      --ui-glass: rgba(8, 18, 28, 0.55);
+      --ui-text: #d9e3f0;
+      --hp: #d9584b;
+      --mp: #567fe9;
+      --xp: #c8ced9;
+      --accent: #f0a45e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ui-text);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(212, 229, 255, 0.22), transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(44, 82, 122, 0.4), transparent 45%),
+        linear-gradient(180deg, #09101a 0%, #0f1e2d 45%, #070d16 100%);
+      overflow: hidden;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 65% 40%, rgba(172, 204, 224, 0.24), transparent 35%),
+        radial-gradient(circle at 70% 65%, rgba(127, 162, 197, 0.18), transparent 42%),
+        linear-gradient(135deg, rgba(16, 31, 49, 0.65), rgba(4, 9, 16, 0.86));
+      filter: saturate(1.1);
+    }
+
+    .fog {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -20deg,
+        rgba(255, 255, 255, 0.04) 0,
+        rgba(255, 255, 255, 0.04) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+      mix-blend-mode: screen;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .hud {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      justify-content: space-between;
+      padding: 2rem;
+    }
+
+    .left-panel {
+      width: 320px;
+      background: var(--ui-glass);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      padding: 1.2rem;
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .level {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .bar > span { display:block; height:100%; }
+    .xp > span { width: 42%; background: linear-gradient(90deg, #f2f2f2, #9ea7b4); }
+
+    .menu {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 1.2rem;
+    }
+
+    .menu li {
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .menu li.active,
+    .menu li:hover {
+      border-color: rgba(240, 164, 94, 0.6);
+      color: #ffe8d2;
+      background: rgba(240, 164, 94, 0.14);
+    }
+
+    .bottom-ui {
+      position: absolute;
+      left: 2rem;
+      bottom: 2rem;
+      width: 440px;
+      padding: 1rem;
+      background: var(--ui-glass);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    .stat { margin: 0.5rem 0; }
+    .hp > span { width: 74%; background: linear-gradient(90deg, #b42d27, var(--hp)); }
+    .mp > span { width: 51%; background: linear-gradient(90deg, #3252c8, var(--mp)); }
+
+    .boss-alert {
+      position: absolute;
+      right: 2rem;
+      top: 2rem;
+      background: rgba(90, 20, 20, 0.56);
+      border: 1px solid rgba(255, 140, 140, 0.55);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffd0d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="fog"></div>
+
+  <div class="hud">
+    <aside class="left-panel">
+      <div class="level">Lv. 45</div>
+      <div class="bar xp"><span></span></div>
+      <small>6,822 / 16,500 XP</small>
+      <ul class="menu">
+        <li>🎒 背包 Inventory</li>
+        <li class="active">✨ 技能 Skills</li>
+        <li>🧭 地图 Map</li>
+        <li>📜 任务 Quests</li>
+        <li>📖 图鉴 Codex</li>
+        <li>⚙️ 系统 System</li>
+      </ul>
+    </aside>
+
+    <div class="boss-alert">BOSS · 深渊海妖（狂暴）</div>
+
+    <section class="bottom-ui">
+      <div>骑乘状态：夜鳞龙 · 火焰吐息冷却 03s</div>
+      <div class="stat bar hp"><span></span></div>
+      <div class="stat bar mp"><span></span></div>
+    </section>
+  </div>
+</body>
+</html>
